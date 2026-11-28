@@ -41,7 +41,7 @@ export default function FinaleShortlist() {
   const groups = TRACK_CODES.map((code) => ({ code, teams: visible.filter((t) => t.track === code) })).filter((g) => g.teams.length);
 
   return (
-    <section className="relative overflow-hidden px-4 py-16 sm:px-6 md:py-24">
+    <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 md:py-24">
       <div className="relative mx-auto max-w-[1100px]">
         <header className="grid items-end gap-8 border-b-2 border-ink pb-10 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>

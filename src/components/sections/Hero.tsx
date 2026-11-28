@@ -15,7 +15,6 @@ import FlipBoard from "../hero/FlipBoard";
 import SecondsDial from "../hero/SecondsDial";
 import MobileAbout from "../hero/MobileAbout";
 import { AboutBlurb, POLAROIDS, STATS } from "../hero/about-content";
-import { participation } from "@/content/participation";
 import { phaseAt, STATUS } from "../hero/hero-status";
 import { HERO_TRIGGER_ID, scrollToStory, STORY_HASH } from "../hero/story-scroll";
 
@@ -591,10 +590,8 @@ export default function Hero() {
               Real problems. Bigger possibilities. <span className="font-semibold text-ink">24 hours</span> to build what matters.
             </p>
             <div data-intro-fade className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 lg:mt-7">
-              <a
-                href={participation.registrationHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/Offline-Finale-shortlisted"
                 data-magnetic
                 className="group/cta relative inline-flex items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap border-2 border-ink bg-accent px-2 py-3 text-[12px] min-[360px]:gap-2.5 min-[360px]:px-4 min-[360px]:text-[13px] font-bold uppercase tracking-[0.04em] text-[#050505] shadow-[4px_4px_0_var(--fg)] transition-[translate,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--fg)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_var(--fg)] sm:px-6 sm:py-3.5 sm:text-sm"
               >
@@ -603,9 +600,9 @@ export default function Hero() {
                   aria-hidden
                   className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[130%] -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7),transparent)] transition-transform duration-700 ease-out group-hover/cta:translate-x-[260%]"
                 />
-                Register now
+                Shortlisted teams
                 <ArrowRight size={15} weight="bold" className="transition-transform duration-300 group-hover/cta:translate-x-1" />
-              </a>
+              </Link>
               <a
                 href="https://drive.google.com/file/d/1TB4B9HkNxoepFlNuAfJVgKd8Pd2s_H18/view?usp=sharing"
                 target="_blank"

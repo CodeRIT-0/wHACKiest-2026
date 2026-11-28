@@ -7,7 +7,6 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { scrollToStory, STORY_HASH } from "./hero/story-scroll";
 import { scrollToPosition } from "./system/SmoothScroll";
-import { participation } from "@/content/participation";
 
 // every homepage section in page order, then the announcements page
 const links = [
@@ -154,14 +153,12 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      <a
-        href={participation.registrationHref}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        href="/Offline-Finale-shortlisted"
         className="ml-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 py-3 min-[360px]:ml-2 min-[360px]:px-5 text-xs font-semibold uppercase text-bg transition-transform active:scale-[0.97]"
       >
-        Register
-      </a>
+        Shortlisted<span className="max-sm:hidden"> teams</span>
+      </Link>
 
       {/* collapsible menu: the grid row eases between 0fr and 1fr, so it unfolds to its real height */}
       <div

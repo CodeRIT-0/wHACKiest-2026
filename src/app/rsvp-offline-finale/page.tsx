@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <section className="mx-auto min-h-[80vh] max-w-[1100px] px-4 py-16 sm:px-6 md:py-24">
+    <section className="mx-auto min-h-[80vh] max-w-[1100px] px-4 pb-16 pt-28 sm:px-6 md:py-24">
       <header className="mb-12 border-b-2 border-ink pb-10">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-trace">Offline finale / RSVP</p>
         <h1 className="display-wide mt-3 text-[clamp(40px,7vw,88px)] uppercase leading-[0.9]">

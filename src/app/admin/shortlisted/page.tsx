@@ -257,7 +257,7 @@ export default function AdminShortlistedPage() {
             </button>
           </form>
           <div className="mt-6 text-center">
-            <Link href="/shortlisted" className="text-xs font-bold uppercase tracking-wider text-muted hover:text-accent">
+            <Link href="/Offline-Finale-shortlisted" className="text-xs font-bold uppercase tracking-wider text-muted hover:text-accent">
               ← Return to public page
             </Link>
           </div>
@@ -278,7 +278,7 @@ export default function AdminShortlistedPage() {
             <h1 className="text-3xl font-black uppercase tracking-tight md:text-5xl">Shortlist Manager</h1>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/shortlisted" target="_blank" className="border border-ink bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors hover:bg-white">
+            <Link href="/Offline-Finale-shortlisted" target="_blank" className="border border-ink bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors hover:bg-white">
               View Public Page ↗
             </Link>
             <button onClick={handleLogout} className="border border-line px-3 py-2 text-xs font-bold uppercase tracking-wider text-muted hover:border-ink hover:text-ink">
