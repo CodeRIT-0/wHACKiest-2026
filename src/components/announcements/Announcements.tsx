@@ -160,6 +160,7 @@ export default function Announcements({
               <Fact label="Prize pool" value="₹1,50,000" />
               <Fact label="Team size" value="2–4 people" />
               <Fact label="Registration fee" value="Free" />
+              <Fact label="Hackathon fee" value="₹100 / participant" />
               <Fact label="Format" value="24 Hours / Offline" />
             </InfoCard>
             <InfoCard title="Stay in the loop" mark="02">

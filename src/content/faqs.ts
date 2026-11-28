@@ -45,7 +45,7 @@ export const faqItems: FaqItem[] = [
   ] },
   { id: "sponsor-prizes", category: "event", signalCategory: "selection", question: "Are there any sponsor prizes?", answer: [{ text: "Yes. Teams that use ElevenLabs or AWS in their architecture qualify for special sponsor prizes on hack day." }] },
   { id: "participation-fee", category: "payments", signalCategory: "payment", question: "Is there any registration fee to participate in wHACKiest 2026?", answer: [
-    { text: "No. wHACKiest 2026 is completely free for everyone: there is no registration fee and no participation fee, including for shortlisted teams and participants from other colleges." },
+    { text: "Registration and the ideathon round are free. Only teams shortlisted from the ideathon pay a participation fee of ₹100 per participant to confirm their spot at the 24-hour offline hackathon. The RSVP and payment link will be emailed to shortlisted teams." },
   ] },
   { id: "shortlisted-teams", category: "event", signalCategory: "selection", question: "How will shortlisted teams be informed?", answer: [{ text: "Teams can check their selection status on the " }, { text: "Shortlisted Teams page", href: "/Offline-Finale-shortlisted" }, { text: " when results are announced on 28 November 2026. Further instructions regarding confirmation and offline participation will be communicated through official channels." }] },
   { id: "organizer-help", category: "event", signalCategory: "registration", question: "Whom should I contact for any queries regarding wHACKiest 2026?", answer: [
