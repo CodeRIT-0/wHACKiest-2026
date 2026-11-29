@@ -1,7 +1,7 @@
 import { connectToDatabase } from "@/lib/mongodb";
 import FinaleTeam from "@/models/FinaleTeam";
-import { parseIdentifier } from "@/content/finale";
-import { crash, fail, ok, readJson } from "@/lib/finale/http";
+import { RSVP_PAGE_ENABLED, parseIdentifier } from "@/content/finale";
+import { crash, fail, ok, readJson, rsvpOffline } from "@/lib/finale/http";
 import { allow, clientIp } from "@/lib/finale/rate-limit";
 import { leaderOf, toSearchHit } from "@/lib/finale/views";
 
@@ -11,6 +11,7 @@ const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 // member's email or phone. Returns names and masked hints only; opening the team needs the
 // leader's own email or phone (POST /api/finale/verify).
 export async function POST(request: Request) {
+  if (!RSVP_PAGE_ENABLED) return rsvpOffline();
   try {
     if (!allow(`search:${clientIp(request)}`, 40, 60_000)) return fail(429, "Too many searches. Wait a minute and try again.");
     const body = await readJson<{ q?: unknown }>(request);

@@ -1,11 +1,11 @@
 import { connectToDatabase } from "@/lib/mongodb";
 import FinaleTeam from "@/models/FinaleTeam";
 import { getFinaleSettings } from "@/models/FinaleSettings";
-import { MAX_SCREENSHOT_MB, amountDue, checkScreenshot, normaliseTxn, parseIstDateTime, validateRsvp, type RsvpDraft } from "@/content/finale";
+import { MAX_SCREENSHOT_MB, amountDue, checkScreenshot, normaliseTxn, parseIstDateTime, validateRsvp, RSVP_PAGE_ENABLED, type RsvpDraft } from "@/content/finale";
 import { fee, isPastDeadline, paymentInfo } from "@/lib/finale/config";
 import { driveConfigured, uploadToDrive } from "@/lib/finale/drive";
 import { teamForToken } from "@/lib/finale/guards";
-import { crash, fail, ok } from "@/lib/finale/http";
+import { crash, fail, ok, rsvpOffline } from "@/lib/finale/http";
 import { allow, clientIp } from "@/lib/finale/rate-limit";
 import { toTeamView } from "@/lib/finale/views";
 
@@ -27,6 +27,7 @@ const text = (form: FormData, key: string) => {
 // POST /api/finale/rsvp (multipart/form-data) - with an RSVP token: confirm who is coming and send
 // the payment proof. Re-submitting replaces the previous answer until the organisers approve it.
 export async function POST(request: Request) {
+  if (!RSVP_PAGE_ENABLED) return rsvpOffline();
   try {
     if (!allow(`rsvp:${clientIp(request)}`, 12, 10 * 60_000)) return fail(429, "Too many submissions. Wait a few minutes and try again.");
     const found = await teamForToken(request);

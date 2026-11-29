@@ -23,6 +23,9 @@ export function crash(err: unknown, context: string) {
   return fail(500, "Something went wrong on our side. Please try again in a minute.");
 }
 
+/** the team-facing RSVP endpoints answer this while RSVP_PAGE_ENABLED is false */
+export const rsvpOffline = () => fail(404, "Not found.");
+
 export async function readJson<T>(request: Request): Promise<T | null> {
   try {
     return (await request.json()) as T;

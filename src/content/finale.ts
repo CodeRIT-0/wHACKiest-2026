@@ -16,6 +16,10 @@ export const trackFor = (code: string) => {
 export const trackTitle = (code: string) => trackFor(code)?.title ?? code;
 export const trackHue = (code: string) => trackFor(code)?.hue ?? "var(--accent)";
 
+/** false takes the team-facing RSVP page (/rsvp-offline-finale) and its public APIs offline;
+ *  the desk keeps working. Flip back to true to reopen it. */
+export const RSVP_PAGE_ENABLED = false;
+
 export const FINALE_DATES = "01–02 December 2026";
 export const FINALE_VENUE = "Ramaiah Institute of Technology, Bengaluru";
 

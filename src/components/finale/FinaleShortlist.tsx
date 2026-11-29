@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { FINALE_DATES, TRACK_CODES, trackFor, trackHue, trackTitle } from "@/content/finale";
+import { FINALE_DATES, RSVP_PAGE_ENABLED, TRACK_CODES, trackFor, trackHue, trackTitle } from "@/content/finale";
 import { contactMailto } from "@/lib/contact";
 
 // The public list of teams in the offline finale. Empty until the organisers publish it from the desk.
@@ -75,13 +75,15 @@ export default function FinaleShortlist() {
             </h2>
             <p className="mt-4 max-w-[52ch] text-muted">
               {load.kind === "hidden"
-                ? "It goes up here once every shortlisted team has confirmed and paid. Shortlisted teams: send your RSVP now so you're on it."
+                ? `It goes up here once every shortlisted team has confirmed and paid.${RSVP_PAGE_ENABLED ? " Shortlisted teams: send your RSVP now so you're on it." : ""}`
                 : "Reload the page in a moment. If it keeps happening, the announcements page has the news too."}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/rsvp-offline-finale" className="inline-flex items-center gap-2 border-2 border-ink bg-accent px-5 py-3 text-[13px] font-bold uppercase tracking-[0.04em] text-[#050505] shadow-[4px_4px_0_var(--fg)]">
-                RSVP for the finale <ArrowUpRight size={15} weight="bold" />
-              </Link>
+              {RSVP_PAGE_ENABLED && (
+                <Link href="/rsvp-offline-finale" className="inline-flex items-center gap-2 border-2 border-ink bg-accent px-5 py-3 text-[13px] font-bold uppercase tracking-[0.04em] text-[#050505] shadow-[4px_4px_0_var(--fg)]">
+                  RSVP for the finale <ArrowUpRight size={15} weight="bold" />
+                </Link>
+              )}
               <Link href="/announcements" className="inline-flex items-center gap-2 border-2 border-ink px-5 py-3 text-[13px] font-bold uppercase tracking-[0.04em]">
                 Announcements
               </Link>
